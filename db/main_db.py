@@ -43,8 +43,8 @@ def update_task(task_id, new_task= None, completed=None):
         cursor.execute(queries.update_task, (new_task, task_id))
     elif completed is not None:
         cursor.execute("UPDATE tasks SET completed = ? WHERE id = ?", (completed, task_id))
-    # elif date is not None:
-    #     cursor.execute('UPDATE tasks SET date = ? WHERE id = ?', (date, task_id))
+    
+    
     conn.commit()
     conn.close()
 
@@ -71,10 +71,3 @@ def get_tasks(filter_type):
     tasks = cursor.fetchall()
     conn.close()
     return tasks    
-
-# def get_date(date):
-#     conn = sqlite3.connect(path_db)
-#     cursor = conn.cursor()
-#     cursor.execute(queries.select_date)
-#     conn.commit()
-#     conn.close()

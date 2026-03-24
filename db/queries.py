@@ -19,7 +19,6 @@ select_task_completed = ' SELECT id, task, completed, date FROM tasks WHERE comp
 select_task_uncompleted = ' SELECT id, task, completed, date FROM tasks WHERE completed = 0'
 
 
-# select_date = 'SELECT id, task, completed, date FROM tasks'
 
 update_task = 'UPDATE tasks SET task = ? WHERE id = ?'
 
