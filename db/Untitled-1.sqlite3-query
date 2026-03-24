@@ -1,0 +1,14 @@
+-- database: ./todo.db
+
+SELECT * FROM tasks;
+
+ALTER TABLE tasks ADD COLUMN completed INTEGER DEFAULT 0;
+
+DELETE FROM tasks WHERE id = 7;
+
+DELETE FROM tasks;
+
+ALTER TABLE tasks  ADD COLUMN date INTEGER;
+
+
+DELETE FROM tasks;
