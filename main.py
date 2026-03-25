@@ -28,18 +28,9 @@ def main(page: ft.Page):
 
         checkbox_task = ft.Checkbox(value=bool(completed), on_change=lambda e:toogle_task(task_id=task_id, is_completed=e.control.value))
     
-        # def current_time():
-            # for task_id, task, completed, date in main_db.get_date(date=date):
-            #     task.task_list.controls.append(view_tasks(task_id=task_id, task_text=task, completed=completed, date=date))
-            #     page.update()
-
-        # def save_date(_):
-        #     date_value = date_field.value
-
-        # date_field = ft.
+        
 
         date = datetime.now().strftime("%d/%m/%Y, %H:%M:%S")
-        # time_text = ft.Text(date, size=10)
 
         def enable_edit(_):
             if task_field.read_only == True:
@@ -107,10 +98,18 @@ def main(page: ft.Page):
         ft.Button('done', on_click=lambda e: set_filter('completed')),
     ], alignment= ft.MainAxisAlignment.SPACE_EVENLY)
 
+    def clear_completed(task_id):
+        main_db.clear_completed_task(task_id=task_id)
+        page.update()
+        load_task()
+
+    clear_button = ft.Button("clear done", on_click=clear_completed)
+    
+
     
 
 
-    page.add(main_objects,filter_buttons, task_list)
+    page.add(main_objects,filter_buttons, task_list, clear_button)
     load_task()
 
 if __name__ == '__main__':
